@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>EduMarket Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ===============================
+BACKGROUND (same style as homepage)
+================================ */
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Segoe UI;
+
+background:linear-gradient(-45deg,#eef4ff,#eaf6ff,#f8fbff,#e9f0ff);
+background-size:400% 400%;
+animation:gradientMove 14s ease infinite;
+overflow:hidden;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+
+/* ===============================
+FLOATING LIGHT BLOBS
+================================ */
+
+body::before,
+body::after{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+border-radius:50%;
+filter:blur(120px);
+opacity:.35;
+z-index:0;
+animation:blobMove 20s infinite alternate ease-in-out;
+}
+
+body::before{
+background:#60a5fa;
+top:-120px;
+left:-120px;
+}
+
+body::after{
+background:#34d399;
+bottom:-120px;
+right:-120px;
+}
+
+@keyframes blobMove{
+from{transform:translate(0,0)}
+to{transform:translate(60px,-40px)}
+}
+
+
+/* ===============================
+LOGIN CARD
+================================ */
+
+.login-card{
+position:relative;
+z-index:2;
+
+width:400px;
+padding:40px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(16px);
+
+box-shadow:0 30px 80px rgba(0,0,0,.15);
+
+text-align:center;
+}
+
+
+/* ===============================
+AVATAR
+================================ */
+
+.avatar{
+width:70px;
+height:70px;
+border-radius:50%;
+
+background:linear-gradient(135deg,#3b82f6,#6366f1);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:28px;
+font-weight:700;
+color:white;
+
+margin:0 auto 18px;
+}
+
+
+/* ===============================
+TITLE
+================================ */
+
+.login-title{
+font-size:28px;
+font-weight:700;
+margin-bottom:18px;
+color:#1e293b;
+}
+
+
+/* ===============================
+INPUTS
+================================ */
+
+.form-control{
+border:none;
+border-radius:12px;
+padding:12px 14px;
+margin-bottom:14px;
+
+background:white;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+
+/* ===============================
+BUTTONS
+================================ */
+
+.login-btn{
+width:100%;
+padding:12px;
+
+border:none;
+border-radius:12px;
+
+background:#2563eb;
+color:white;
+font-weight:600;
+
+transition:.25s;
+}
+
+.login-btn:hover{
+background:#1d4ed8;
+transform:translateY(-2px);
+}
+
+.google-btn{
+margin-top:12px;
+
+background:#ea4335;
+border:none;
+
+border-radius:12px;
+padding:11px;
+width:100%;
+
+color:white;
+font-weight:600;
+}
+
+
+/* ===============================
+REGISTER LINK
+================================ */
+
+.register{
+margin-top:16px;
+font-size:14px;
+color:#475569;
+}
+
+.register a{
+text-decoration:none;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<div class="avatar" id="avatar">?</div>
+
+<div class="login-title">Welcome Back</div>
+
+<form method="POST">
+
+<input type="email"
+name="email"
+id="emailInput"
+class="form-control"
+placeholder="Email address"
+required>
+
+<input type="password"
+name="password"
+class="form-control"
+placeholder="Password"
+required>
+
+{% if show_otp %}
+
+<input type="text"
+name="otp"
+class="form-control"
+placeholder="Enter OTP"
+maxlength="6"
+required>
+
+<button class="login-btn">
+Verify OTP
+</button>
+
+{% else %}
+
+<button class="login-btn">
+Login
+</button>
+
+{% endif %}
+
+</form>
+
+<a href="/google-login">
+<button class="google-btn">
+Continue with Google
+</button>
+</a>
+
+<div class="register">
+Don't have an account?
+<a href="/register">Register</a>
+</div>
+
+</div>
+
+
+<script>
+
+const emailInput=document.getElementById("emailInput")
+const avatar=document.getElementById("avatar")
+
+emailInput.addEventListener("input",function(){
+
+let email=emailInput.value
+
+if(email.length>0){
+avatar.textContent=email.charAt(0).toUpperCase()
+}else{
+avatar.textContent="?"
+}
+
+})
+
+</script>
+
+</body>
+</html>

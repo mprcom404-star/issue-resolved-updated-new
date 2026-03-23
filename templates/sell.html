@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HOMEPAGE STYLE BACKGROUND -->
+
+<div class="sell-bg"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="container py-5">
+
+<h2 class="text-center fw-bold mb-5">
+📚 Sell Your Study Material
+</h2>
+
+<!-- CATEGORY CARDS -->
+
+<div class="category-grid mb-5">
+
+<div class="category-card" onclick="selectCategory('Books')">
+<img src="{{ url_for('static', filename='category/books.jpg') }}">
+<span>Books</span>
+</div>
+
+<div class="category-card" onclick="selectCategory('Notes')">
+<img src="{{ url_for('static', filename='category/notes.jpg') }}">
+<span>Notes</span>
+</div>
+
+<div class="category-card" onclick="selectCategory('Equipment')">
+<img src="{{ url_for('static', filename='category/equipment.jpg') }}">
+<span>Equipment</span>
+</div>
+
+</div>
+
+<div class="sell-card">
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="row">
+
+<!-- PRODUCT NAME -->
+
+<div class="col-md-12 mb-3">
+
+<label class="form-label">Product Name</label>
+
+<input type="text"
+name="name"
+class="form-control modern-input"
+placeholder="Example: Engineering Mathematics Notes"
+required>
+
+</div>
+
+<!-- PRICE -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">Price (₹)</label>
+
+<input type="number"
+name="price"
+id="priceInput"
+class="form-control modern-input"
+placeholder="Enter price"
+required>
+
+</div>
+
+<!-- CATEGORY SELECT -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">Select Category</label>
+
+<select name="category"
+id="categorySelect"
+class="form-control modern-input">
+
+<option value="">Select Category</option>
+
+{% for c in categories %}
+
+<option value="{{c.id}}">{{c.name}}</option>
+{% endfor %}
+
+</select>
+
+</div>
+
+<!-- NEW CATEGORY -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">Add New Category</label>
+
+<input type="text"
+name="new_category"
+class="form-control modern-input"
+placeholder="Example: Lab Equipment">
+
+</div>
+
+<!-- DESCRIPTION -->
+
+<div class="col-md-12 mb-3">
+
+<label class="form-label">Description</label>
+
+<textarea name="description"
+class="form-control modern-input"
+rows="4"
+placeholder="Describe the material"></textarea>
+
+</div>
+
+<!-- DRAG DROP IMAGE UPLOAD -->
+
+<div class="col-md-12 mb-4">
+
+<label class="form-label">Upload Product Images</label>
+
+<div class="upload-box"
+id="uploadBox">
+
+<p>Drag & Drop Images Here</p>
+<p class="small text-muted">or click to upload</p>
+
+<input type="file"
+name="images"
+multiple
+accept="image/*"
+id="imageInput"
+hidden>
+
+</div>
+
+<div class="image-preview mt-3"
+id="previewContainer"></div>
+
+</div>
+
+<!-- LIVE PRICE PREVIEW -->
+
+<div class="col-md-12 mb-4">
+
+<div class="price-preview">
+
+Estimated Listing Price
+
+<div class="preview-value">
+₹ <span id="pricePreview">0</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-12">
+
+<button class="btn btn-success btn-lg w-100 sell-btn">
+Post Product
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<style>
+
+/* BACKGROUND */
+
+.sell-bg{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#eef2ff,#f8fafc);
+z-index:-5;
+}
+
+.blob{
+position:fixed;
+width:420px;
+height:420px;
+filter:blur(90px);
+opacity:.6;
+z-index:-4;
+}
+
+.blob1{background:#6366f1;top:-120px;left:-120px;}
+.blob2{background:#06b6d4;bottom:-120px;right:-120px;}
+.blob3{background:#22c55e;top:40%;left:60%;}
+
+
+/* CATEGORY GRID */
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.category-card{
+background:white;
+border-radius:16px;
+overflow:hidden;
+cursor:pointer;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+transition:.25s;
+}
+
+.category-card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.category-card span{
+display:block;
+padding:12px;
+font-weight:600;
+}
+
+.category-card:hover{
+transform:translateY(-6px);
+}
+
+
+/* SELL CARD */
+
+.sell-card{
+background:rgba(255,255,255,0.92);
+border-radius:20px;
+padding:35px;
+box-shadow:0 25px 50px rgba(0,0,0,.15);
+backdrop-filter:blur(10px);
+}
+
+
+/* INPUT */
+
+.modern-input{
+border-radius:10px;
+padding:12px;
+}
+
+
+/* DRAG DROP */
+
+.upload-box{
+border:2px dashed #ccc;
+padding:40px;
+text-align:center;
+border-radius:12px;
+cursor:pointer;
+background:#fafafa;
+}
+
+.upload-box:hover{
+border-color:#2563eb;
+background:#f1f5ff;
+}
+
+
+/* IMAGE PREVIEW */
+
+.image-preview{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.image-preview img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+
+/* PRICE PREVIEW */
+
+.price-preview{
+background:#eef2ff;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+
+.preview-value{
+font-size:28px;
+font-weight:700;
+color:#16a34a;
+}
+
+
+/* BUTTON */
+
+.sell-btn{
+font-weight:600;
+border-radius:12px;
+}
+
+</style>
+
+<script>
+
+/* CATEGORY AUTO SELECT */
+
+function selectCategory(name){
+
+const select=document.getElementById("categorySelect")
+
+for(let option of select.options){
+
+if(option.text.trim()==name){
+option.selected=true
+}
+
+}
+
+}
+
+
+/* DRAG DROP */
+
+const uploadBox=document.getElementById("uploadBox")
+const input=document.getElementById("imageInput")
+
+uploadBox.onclick=()=>input.click()
+
+uploadBox.addEventListener("dragover",e=>{
+e.preventDefault()
+})
+
+uploadBox.addEventListener("drop",e=>{
+e.preventDefault()
+input.files=e.dataTransfer.files
+previewImages()
+})
+
+
+input.addEventListener("change",previewImages)
+
+
+function previewImages(){
+
+const container=document.getElementById("previewContainer")
+container.innerHTML=""
+
+const files=input.files
+
+for(let file of files){
+
+const reader=new FileReader()
+
+reader.onload=e=>{
+
+const img=document.createElement("img")
+img.src=e.target.result
+
+container.appendChild(img)
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+}
+
+
+/* LIVE PRICE PREVIEW */
+
+const priceInput=document.getElementById("priceInput")
+const pricePreview=document.getElementById("pricePreview")
+
+priceInput.addEventListener("input",()=>{
+pricePreview.textContent=priceInput.value||0
+})
+
+</script>
+
+{% endblock %}
